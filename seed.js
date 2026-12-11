@@ -1,0 +1,82 @@
+// Бастапқы деректер — pharmacy_db (00_create_db.sql) кестелерінен алынған.
+// suppliers 1:M medicines, customers 1:M sales, sales M:N medicines (sale_items),
+// medicines 1:M stock_alerts, audit_log — триггерлер журналы.
+window.SEED = {
+  suppliers: [
+    { supplier_id: 1,  name: 'Медсервис ЖШС',       phone: '+7 727 300 1101', city: 'Алматы',    email: 'medservice@mail.kz' },
+    { supplier_id: 2,  name: 'Фармация Плюс ЖШС',   phone: '+7 717 255 2002', city: 'Астана',    email: 'farmplus@mail.kz' },
+    { supplier_id: 3,  name: 'Дала Фарм ЖШС',       phone: '+7 725 240 3003', city: 'Шымкент',   email: 'dalafarm@mail.kz' },
+    { supplier_id: 4,  name: 'Шипа Дәрі ЖШС',       phone: '+7 721 250 4004', city: 'Қарағанды', email: 'shipadari@mail.kz' },
+    { supplier_id: 5,  name: 'Ақ Бидай Медикал',    phone: '+7 712 230 5005', city: 'Атырау',    email: 'akbidai.med@mail.kz' },
+    { supplier_id: 6,  name: 'Алтын Шипа ЖШС',      phone: '+7 727 300 6006', city: 'Алматы',    email: 'altynshipa@mail.kz' },
+    { supplier_id: 7,  name: 'Сау Бол ЖШС',         phone: '+7 714 255 7007', city: 'Қостанай',  email: 'saubol@mail.kz' },
+    { supplier_id: 8,  name: 'Нұр Фарм ЖШС',        phone: '+7 718 260 8008', city: 'Павлодар',  email: 'nurfarm@mail.kz' },
+    { supplier_id: 9,  name: 'Емдәрі Дистрибуция',  phone: '+7 723 270 9009', city: 'Өскемен',   email: 'emdari@mail.kz' },
+    { supplier_id: 10, name: 'Жаңа Медтехника ЖШС', phone: '+7 727 300 1010', city: 'Алматы',    email: 'janamed@mail.kz' }
+  ],
+  medicines: [
+    { medicine_id: 1,  name: 'Парацетамол 500 мг',    form: 'таблетка', price: 450,  stock: 120, min_stock: 20, expiry_date: '2027-06-30', prescription_required: false, supplier_id: 1 },
+    { medicine_id: 2,  name: 'Ибупрофен 400 мг',      form: 'таблетка', price: 890,  stock: 80,  min_stock: 15, expiry_date: '2027-03-31', prescription_required: false, supplier_id: 1 },
+    { medicine_id: 3,  name: 'Амоксициллин 500 мг',   form: 'капсула',  price: 1850, stock: 40,  min_stock: 10, expiry_date: '2027-01-31', prescription_required: true,  supplier_id: 2 },
+    { medicine_id: 4,  name: 'Цетиризин 10 мг',       form: 'таблетка', price: 1200, stock: 25,  min_stock: 10, expiry_date: '2027-09-30', prescription_required: false, supplier_id: 3 },
+    { medicine_id: 5,  name: 'Омепразол 20 мг',       form: 'капсула',  price: 1450, stock: 60,  min_stock: 15, expiry_date: '2027-05-31', prescription_required: false, supplier_id: 2 },
+    { medicine_id: 6,  name: 'Но-шпа 40 мг',          form: 'таблетка', price: 2100, stock: 12,  min_stock: 10, expiry_date: '2027-01-31', prescription_required: false, supplier_id: 4 },
+    { medicine_id: 7,  name: 'Аскорбин қышқылы',      form: 'драже',    price: 350,  stock: 200, min_stock: 30, expiry_date: '2027-11-30', prescription_required: false, supplier_id: 5 },
+    { medicine_id: 8,  name: 'Мукалтин',              form: 'таблетка', price: 420,  stock: 90,  min_stock: 20, expiry_date: '2027-08-31', prescription_required: false, supplier_id: 5 },
+    { medicine_id: 9,  name: 'Азитромицин 500 мг',    form: 'таблетка', price: 2600, stock: 18,  min_stock: 10, expiry_date: '2027-02-28', prescription_required: true,  supplier_id: 6 },
+    { medicine_id: 10, name: 'Лоратадин 10 мг',       form: 'таблетка', price: 780,  stock: 55,  min_stock: 15, expiry_date: '2027-07-31', prescription_required: false, supplier_id: 3 },
+    { medicine_id: 11, name: 'Метформин 850 мг',      form: 'таблетка', price: 1650, stock: 35,  min_stock: 10, expiry_date: '2027-10-31', prescription_required: true,  supplier_id: 7 },
+    { medicine_id: 12, name: 'Белсендірілген көмір',  form: 'таблетка', price: 250,  stock: 150, min_stock: 25, expiry_date: '2028-01-31', prescription_required: false, supplier_id: 8 },
+    { medicine_id: 13, name: 'Амброксол сиропы',      form: 'сироп',    price: 1350, stock: 11,  min_stock: 10, expiry_date: '2027-04-30', prescription_required: false, supplier_id: 9 },
+    { medicine_id: 14, name: 'Ксилометазолин спрейі', form: 'спрей',    price: 990,  stock: 45,  min_stock: 10, expiry_date: '2027-06-30', prescription_required: false, supplier_id: 9 },
+    { medicine_id: 15, name: 'Бисопролол 5 мг',       form: 'таблетка', price: 1100, stock: 30,  min_stock: 10, expiry_date: '2027-12-31', prescription_required: true,  supplier_id: 7 }
+  ],
+  customers: [
+    { customer_id: 1,  full_name: 'Айгерім Нұрланқызы', phone: '+7 701 111 2233', city: 'Алматы' },
+    { customer_id: 2,  full_name: 'Ерлан Сапаров',      phone: '+7 702 222 3344', city: 'Астана' },
+    { customer_id: 3,  full_name: 'Дана Қайратқызы',    phone: '+7 705 333 4455', city: 'Шымкент' },
+    { customer_id: 4,  full_name: 'Нұрсұлтан Әбдіков',  phone: '+7 707 444 5566', city: 'Алматы' },
+    { customer_id: 5,  full_name: 'Мадина Серікқызы',   phone: '+7 701 555 6677', city: 'Қарағанды' },
+    { customer_id: 6,  full_name: 'Арман Төлегенов',    phone: '+7 702 666 7788', city: 'Алматы' },
+    { customer_id: 7,  full_name: 'Жанар Бекова',       phone: '+7 705 777 8899', city: 'Астана' },
+    { customer_id: 8,  full_name: 'Бауыржан Омаров',    phone: '+7 707 888 9900', city: 'Шымкент' },
+    { customer_id: 9,  full_name: 'Аружан Ермекқызы',   phone: '+7 701 999 0011', city: 'Алматы' },
+    { customer_id: 10, full_name: 'Тимур Жақсылықов',   phone: '+7 702 123 4567', city: 'Павлодар' },
+    { customer_id: 11, full_name: 'Сәуле Мұратқызы',    phone: '+7 705 234 5678', city: 'Атырау' },
+    { customer_id: 12, full_name: 'Данияр Қасымов',     phone: '+7 707 345 6789', city: 'Қостанай' }
+  ],
+  sales: [
+    { sale_id: 1,  customer_id: 1,    sale_date: '2026-11-02T10:15:00', payment_method: 'card' },
+    { sale_id: 2,  customer_id: 2,    sale_date: '2026-11-03T12:40:00', payment_method: 'cash' },
+    { sale_id: 3,  customer_id: 3,    sale_date: '2026-11-05T09:05:00', payment_method: 'card' },
+    { sale_id: 4,  customer_id: 1,    sale_date: '2026-11-08T18:20:00', payment_method: 'card' },
+    { sale_id: 5,  customer_id: 4,    sale_date: '2026-11-10T14:00:00', payment_method: 'cash' },
+    { sale_id: 6,  customer_id: 5,    sale_date: '2026-11-12T11:30:00', payment_method: 'card' },
+    { sale_id: 7,  customer_id: 6,    sale_date: '2026-11-15T16:45:00', payment_method: 'card' },
+    { sale_id: 8,  customer_id: null, sale_date: '2026-11-16T13:10:00', payment_method: 'cash' },
+    { sale_id: 9,  customer_id: 7,    sale_date: '2026-11-18T10:00:00', payment_method: 'card' },
+    { sale_id: 10, customer_id: 8,    sale_date: '2026-11-20T19:25:00', payment_method: 'cash' },
+    { sale_id: 11, customer_id: 9,    sale_date: '2026-11-22T15:50:00', payment_method: 'card' },
+    { sale_id: 12, customer_id: 10,   sale_date: '2026-11-25T12:05:00', payment_method: 'card' },
+    { sale_id: 13, customer_id: 2,    sale_date: '2026-11-28T17:35:00', payment_method: 'card' },
+    { sale_id: 14, customer_id: null, sale_date: '2026-12-01T09:40:00', payment_method: 'cash' }
+  ],
+  sale_items: [
+    [1, 1, 2, 450], [1, 7, 3, 350],
+    [2, 2, 1, 890], [2, 8, 2, 420],
+    [3, 3, 1, 1850], [3, 4, 1, 1200],
+    [4, 5, 1, 1450], [4, 10, 2, 780], [4, 12, 3, 250],
+    [5, 9, 1, 2600], [5, 1, 1, 450],
+    [6, 6, 2, 2100],
+    [7, 14, 1, 990], [7, 7, 2, 350],
+    [8, 1, 3, 450],
+    [9, 11, 2, 1650], [9, 13, 1, 1350],
+    [10, 2, 2, 890], [10, 10, 1, 780],
+    [11, 4, 1, 1200], [11, 14, 2, 990],
+    [12, 5, 2, 1450], [12, 8, 1, 420],
+    [13, 9, 1, 2600], [13, 3, 2, 1850],
+    [14, 12, 4, 250], [14, 7, 1, 350]
+  ].map(([sale_id, medicine_id, quantity, price], i) => ({ item_id: i + 1, sale_id, medicine_id, quantity, price })),
+  stock_alerts: [],
+  audit_log: []
+};
